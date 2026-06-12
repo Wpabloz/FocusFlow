@@ -1,0 +1,631 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FocusFlow</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+
+<body>
+
+  <!-- LOGIN -->
+  <section class="login-screen active" id="loginScreen">
+    <div class="login-card">
+      <div class="brand-mark">F</div>
+
+      <h1>FocusFlow</h1>
+
+      <p>
+        Entre para acessar seu painel de estudos.
+      </p>
+
+      <div class="login-form">
+        <label for="email">E-mail</label>
+        <input id="email" type="email" value="wesley@focusflow.com" autocomplete="email">
+
+        <label for="password">Senha</label>
+        <input id="password" type="password" value="123456" autocomplete="current-password">
+
+        <button id="loginBtn" class="btn primary full" type="button">
+          Entrar
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- APP -->
+  <div class="app" id="app">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar" id="sidebar">
+
+      <div class="side-head">
+        <div class="brand-mark small">F</div>
+
+        <div>
+          <strong>FocusFlow</strong>
+          <small>UX Prototype</small>
+        </div>
+      </div>
+
+      <nav class="side-nav">
+
+        <button class="nav-item active" data-page="dashboard">
+          <span>
+            <svg viewBox="0 0 24 24">
+              <path d="M4 11.5 12 5l8 6.5V20a1 1 0 0 1-1 1h-5v-6h-4v6H5a1 1 0 0 1-1-1v-8.5Z"/>
+            </svg>
+          </span>
+          Dashboard
+        </button>
+
+        <button class="nav-item" data-page="tasks">
+          <span>
+            <svg viewBox="0 0 24 24">
+              <path d="M5 5h14v14H5z"/>
+              <path d="m8 12 2.2 2.2L16 8.5"/>
+            </svg>
+          </span>
+          Tarefas
+        </button>
+
+        <button class="nav-item" data-page="pomodoro">
+          <span>
+            <svg viewBox="0 0 24 24">
+              <circle cx="12" cy="12" r="8"/>
+              <path d="M12 8v5l3 2"/>
+            </svg>
+          </span>
+          Pomodoro
+        </button>
+
+        <button class="nav-item" data-page="achievements">
+          <span>
+            <svg viewBox="0 0 24 24">
+              <path d="M12 4 20 12 12 20 4 12z"/>
+            </svg>
+          </span>
+          Conquistas
+        </button>
+
+        <button class="nav-item" data-page="reports">
+          <span>
+            <svg viewBox="0 0 24 24">
+              <path d="M6 20V10"/>
+              <path d="M12 20V4"/>
+              <path d="M18 20v-7"/>
+            </svg>
+          </span>
+          Relatórios
+        </button>
+
+        <button class="nav-item" data-page="profile">
+          <span>
+            <svg viewBox="0 0 24 24">
+              <circle cx="12" cy="8" r="4"/>
+              <path d="M5 20c1.6-4 12.4-4 14 0"/>
+            </svg>
+          </span>
+          Perfil
+        </button>
+
+      </nav>
+
+      <!-- XP SOMENTE NO LADO ESQUERDO -->
+      <div class="rank-mini">
+        <div class="rank-badge">II</div>
+
+        <div>
+          <strong>Prata II</strong>
+          <small>Nível 7</small>
+        </div>
+
+        <div class="mini-progress">
+          <i></i>
+        </div>
+
+        <small>820 / 1000 XP</small>
+      </div>
+
+      <button class="logout-btn" id="logoutSide">
+        <span>
+          <svg viewBox="0 0 24 24">
+            <path d="M9 21H5a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h4"/>
+            <path d="M16 17l5-5-5-5"/>
+            <path d="M21 12H9"/>
+          </svg>
+        </span>
+        Sair
+      </button>
+
+    </aside>
+
+    <!-- MAIN -->
+    <main class="main">
+
+      <header class="topbar">
+
+        <button class="icon-btn menu-toggle" id="menuToggle">
+          ☰
+        </button>
+
+        <div>
+          <p class="eyebrow" id="pageEyebrow">Visão geral</p>
+          <h2 id="pageTitle">Dashboard</h2>
+        </div>
+
+        <div class="top-actions">
+
+          <button class="icon-btn" id="themeToggle" title="Alternar tema">
+            <svg viewBox="0 0 24 24">
+              <path d="M20 15.5A8 8 0 0 1 8.5 4 7 7 0 1 0 20 15.5Z"/>
+            </svg>
+          </button>
+
+          <button class="icon-btn notification" title="Notificações">
+            <svg viewBox="0 0 24 24">
+              <path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9"/>
+              <path d="M10 21h4"/>
+            </svg>
+            <b>2</b>
+          </button>
+
+          <div class="user-pill">
+            <div class="avatar">W</div>
+
+            <div>
+              <strong>Wesley</strong>
+              <small>Nível 7</small>
+            </div>
+          </div>
+
+          <button class="icon-btn logout-top" id="logoutTop" title="Sair">
+            <svg viewBox="0 0 24 24">
+              <path d="M9 21H5a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h4"/>
+              <path d="M16 17l5-5-5-5"/>
+              <path d="M21 12H9"/>
+            </svg>
+          </button>
+
+        </div>
+
+      </header>
+
+      <!-- DASHBOARD -->
+      <section class="page active" id="dashboard">
+
+        <article class="hero-card">
+          <div>
+            <p class="eyebrow">Produtividade acadêmica</p>
+
+            <h1>
+              Seu foco está acima de 82% nesta semana.
+            </h1>
+
+            <p>
+              Você completou 12 tarefas, acumulou 18h de estudo
+              e manteve 7 dias consecutivos de atividade.
+            </p>
+
+            <div class="hero-actions">
+              <button class="btn primary go-page" data-page="tasks">
+                Criar tarefa
+              </button>
+
+              <button class="btn soft go-page" data-page="pomodoro">
+                Iniciar Pomodoro
+              </button>
+            </div>
+          </div>
+        </article>
+
+        <div class="stats-grid">
+
+          <article class="stat">
+            <span>
+              <svg viewBox="0 0 24 24">
+                <path d="M5 5h14v14H5z"/>
+                <path d="m8 12 2.2 2.2L16 8.5"/>
+              </svg>
+            </span>
+            <strong>12</strong>
+            <small>Tarefas pendentes</small>
+          </article>
+
+          <article class="stat">
+            <span>
+              <svg viewBox="0 0 24 24">
+                <circle cx="12" cy="12" r="8"/>
+                <path d="M12 8v5l3 2"/>
+              </svg>
+            </span>
+            <strong>18h</strong>
+            <small>Tempo de foco</small>
+          </article>
+
+          <article class="stat">
+            <span>
+              <svg viewBox="0 0 24 24">
+                <path d="M12 4 20 12 12 20 4 12z"/>
+              </svg>
+            </span>
+            <strong>9</strong>
+            <small>Conquistas</small>
+          </article>
+
+          <article class="stat">
+            <span>
+              <svg viewBox="0 0 24 24">
+                <path d="M7 20 11 4"/>
+                <path d="M13 20 17 4"/>
+                <path d="M4 9h16"/>
+                <path d="M3 15h16"/>
+              </svg>
+            </span>
+            <strong>14º</strong>
+            <small>Ranking semanal</small>
+          </article>
+
+        </div>
+
+        <div class="content-grid">
+
+          <article class="panel large">
+
+            <div class="panel-head">
+              <h3>Próximas tarefas</h3>
+
+              <button class="link-btn go-page" data-page="tasks">
+                Ver quadro
+              </button>
+            </div>
+
+            <div class="task-row">
+              <i class="p-high"></i>
+
+              <div>
+                <strong>Relatório final de IHC</strong>
+                <small>Entrega: 20/06</small>
+              </div>
+
+              <button class="go-page" data-page="pomodoro">
+                ▶
+              </button>
+            </div>
+
+            <div class="task-row">
+              <i class="p-medium"></i>
+
+              <div>
+                <strong>Trabalho de UX</strong>
+                <small>Entrega: 22/06</small>
+              </div>
+
+              <button class="go-page" data-page="pomodoro">
+                ▶
+              </button>
+            </div>
+
+            <div class="task-row">
+              <i class="p-low"></i>
+
+              <div>
+                <strong>Estudar para prova de Banco de Dados</strong>
+                <small>Entrega: 24/06</small>
+              </div>
+
+              <button class="go-page" data-page="pomodoro">
+                ▶
+              </button>
+            </div>
+
+          </article>
+
+          <article class="panel weekly-goal">
+
+            <h3>Meta semanal</h3>
+
+            <p>
+              <strong>18h</strong> / 25h
+            </p>
+
+            <div class="progress wide">
+              <i style="width:72%"></i>
+            </div>
+
+            <div class="week-dots">
+              <span>S</span><span>T</span><span>Q</span><span>Q</span><span>S</span><span>S</span><span>D</span>
+              <b></b><b></b><b></b><b></b><b></b><b class="empty"></b><b class="empty"></b>
+            </div>
+
+          </article>
+
+        </div>
+
+      </section>
+
+      <!-- TAREFAS -->
+      <section class="page" id="tasks">
+
+        <div class="section-head">
+          <div>
+            <h3>Quadro de tarefas</h3>
+            <p>Fluxo principal: criar, priorizar e iniciar foco.</p>
+          </div>
+
+          <button class="btn primary" id="addTaskBtn">
+            + Nova tarefa
+          </button>
+        </div>
+
+        <div class="kanban">
+
+          <div class="kanban-col">
+            <h4>A fazer <span>3</span></h4>
+
+            <div class="task-card high">
+              <strong>Relatório final</strong>
+              <p>Finalizar avaliação heurística e SUS.</p>
+              <button class="go-page" data-page="pomodoro">Iniciar Pomodoro</button>
+            </div>
+
+            <div class="task-card medium">
+              <strong>Cenário de uso</strong>
+              <p>Revisar narrativa e pontos críticos.</p>
+              <button class="go-page" data-page="pomodoro">Iniciar Pomodoro</button>
+            </div>
+
+            <div class="task-card low">
+              <strong>Slides da apresentação</strong>
+              <p>Separar prints do protótipo final.</p>
+              <button class="go-page" data-page="pomodoro">Iniciar Pomodoro</button>
+            </div>
+          </div>
+
+          <div class="kanban-col">
+            <h4>Em andamento <span>2</span></h4>
+
+            <div class="task-card medium">
+              <strong>Protótipo navegável</strong>
+              <p>Ajustar responsividade e navegação.</p>
+              <button class="go-page" data-page="pomodoro">Iniciar Pomodoro</button>
+            </div>
+
+            <div class="task-card high">
+              <strong>Teste com usuários</strong>
+              <p>Consolidar observações qualitativas.</p>
+              <button class="go-page" data-page="pomodoro">Iniciar Pomodoro</button>
+            </div>
+          </div>
+
+          <div class="kanban-col">
+            <h4>Concluído <span>4</span></h4>
+
+            <div class="task-card done">
+              <strong>Personas</strong>
+              <p>Lucas e Ana Paula definidos.</p>
+              <small>Concluído</small>
+            </div>
+
+            <div class="task-card done">
+              <strong>Jornadas</strong>
+              <p>Mapeamento de uso do app.</p>
+              <small>Concluído</small>
+            </div>
+          </div>
+
+        </div>
+
+      </section>
+
+      <!-- POMODORO -->
+      <section class="page" id="pomodoro">
+
+        <div class="focus-layout">
+
+          <article class="pomodoro-panel">
+            <p class="eyebrow">Sessão vinculada</p>
+            <h3>Relatório final de IHC</h3>
+
+            <div class="timer-ring">
+              <svg viewBox="0 0 220 220">
+                <circle cx="110" cy="110" r="92"></circle>
+                <circle id="timerCircle" cx="110" cy="110" r="92"></circle>
+              </svg>
+
+              <div>
+                <strong id="timerText">25:00</strong>
+                <span>Foco</span>
+              </div>
+            </div>
+
+            <div class="timer-actions">
+              <button class="btn primary" id="startTimer">Iniciar</button>
+              <button class="btn soft" id="pauseTimer">Pausar</button>
+              <button class="btn ghost" id="resetTimer">Reiniciar</button>
+            </div>
+          </article>
+
+          <aside class="session-stats">
+            <div class="panel">
+              <h3>Sessão atual</h3>
+              <p class="muted">Ao concluir um ciclo, o usuário ganha XP e atualiza o progresso.</p>
+            </div>
+
+            <div class="stat slim">
+              <strong>4</strong>
+              <small>Ciclos hoje</small>
+            </div>
+
+            <div class="stat slim">
+              <strong>+200</strong>
+              <small>XP hoje</small>
+            </div>
+          </aside>
+
+        </div>
+
+      </section>
+
+      <!-- CONQUISTAS -->
+      <section class="page" id="achievements">
+
+        <div class="section-head">
+          <div>
+            <h3>Conquistas</h3>
+            <p>Gamificação discreta, visual limpo e status claro.</p>
+          </div>
+        </div>
+
+        <div class="badge-grid">
+
+          <article class="badge-card unlocked">
+            <span>01</span>
+            <h4>Primeiro Passo</h4>
+            <p>Complete sua primeira tarefa.</p>
+            <b>Desbloqueada</b>
+          </article>
+
+          <article class="badge-card unlocked">
+            <span>07</span>
+            <h4>Sequência Forte</h4>
+            <p>Mantenha 7 dias consecutivos.</p>
+            <b>Desbloqueada</b>
+          </article>
+
+          <article class="badge-card unlocked">
+            <span>II</span>
+            <h4>Prata II</h4>
+            <p>Alcance 800 XP totais.</p>
+            <b>Desbloqueada</b>
+          </article>
+
+          <article class="badge-card locked">
+            <span>V</span>
+            <h4>Maratonista</h4>
+            <p>Conclua 5 ciclos em um dia.</p>
+            <b>Bloqueada</b>
+          </article>
+
+          <article class="badge-card locked">
+            <span>50</span>
+            <h4>Foco Total</h4>
+            <p>Some 50 horas de estudo.</p>
+            <b>Bloqueada</b>
+          </article>
+
+          <article class="badge-card locked">
+            <span>10</span>
+            <h4>Nível 10</h4>
+            <p>Chegue ao nível 10.</p>
+            <b>Bloqueada</b>
+          </article>
+
+        </div>
+
+      </section>
+
+      <!-- RELATÓRIOS -->
+      <section class="page" id="reports">
+
+        <div class="section-head">
+          <div>
+            <h3>Relatórios</h3>
+            <p>Dados usados para interpretar desempenho e satisfação no teste.</p>
+          </div>
+        </div>
+
+        <div class="report-grid">
+          <article class="panel chart">
+            <h3>Horas por dia</h3>
+            <canvas id="barChart"></canvas>
+          </article>
+
+          <article class="panel chart">
+            <h3>Distribuição por disciplina</h3>
+            <canvas id="donutChart"></canvas>
+          </article>
+
+          <article class="panel full">
+            <h3>Insights da semana</h3>
+
+            <div class="insights">
+              <p>Maior produtividade entre 14h e 16h.</p>
+              <p>Tarefas com subtarefas tiveram menor hesitação.</p>
+              <p>Botão “Iniciar Pomodoro” reduziu fricção no fluxo.</p>
+            </div>
+          </article>
+        </div>
+
+      </section>
+
+      <!-- PERFIL -->
+      <section class="page" id="profile">
+
+        <div class="profile-grid">
+
+          <article class="profile-main">
+            <div class="profile-avatar">W</div>
+
+            <h3>Wesley Pablo</h3>
+            <p>Análise e Desenvolvimento de Sistemas</p>
+
+            <div class="progress">
+              <i style="width:82%"></i>
+            </div>
+
+            <small>820 / 1000 XP • Nível 7</small>
+          </article>
+
+          <article class="panel">
+            <h3>Configurações</h3>
+
+            <div class="settings-row">
+              <span>Tema</span>
+              <button class="btn soft" id="themeToggleProfile">Alternar</button>
+            </div>
+
+            <div class="settings-row">
+              <span>Notificações</span>
+              <b>Ativas</b>
+            </div>
+
+            <div class="settings-row">
+              <span>Modo foco</span>
+              <b>Pomodoro 25 min</b>
+            </div>
+
+            <button class="btn danger full" id="logoutProfile">
+              Sair da conta
+            </button>
+          </article>
+
+        </div>
+
+      </section>
+
+    </main>
+
+  </div>
+
+  <div class="mobile-nav">
+    <button class="nav-item active" data-page="dashboard">⌂</button>
+    <button class="nav-item" data-page="tasks">☑</button>
+    <button class="nav-item" data-page="pomodoro">◷</button>
+    <button class="nav-item" data-page="achievements">◇</button>
+    <button class="nav-item" data-page="profile">◎</button>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script src="js/app.js"></script>
+
+</body>
+</html>
